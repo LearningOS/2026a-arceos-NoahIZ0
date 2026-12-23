@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2078,
   "repository": "LearningOS/2026a-arceos-NoahIZ0",
-  "commit": "78b41ada638423560aaaba8b2fd31a029d4242c9",
-  "score": 300,
+  "commit": "f853902979a5eb1611a3b9e562e5b76f99b269be",
+  "score": 600,
   "totalScore": 600,
   "exercises": [
     {
@@ -30,29 +30,29 @@
     {
       "name": "support_hashmap",
       "max": 100,
-      "score": 0,
-      "status": "fail",
-      "exitCode": 2
+      "score": 100,
+      "status": "pass",
+      "exitCode": 0
     },
     {
       "name": "sys_map",
       "max": 100,
-      "score": 0,
-      "status": "fail",
+      "score": 100,
+      "status": "pass",
       "exitCode": 0
     },
     {
       "name": "simple_hv",
       "max": 100,
-      "score": 0,
-      "status": "fail",
+      "score": 100,
+      "status": "pass",
       "exitCode": 0
     }
   ],
   "student": "NoahIZ0",
-  "runId": "51410034501",
+  "runId": "51411206679",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
