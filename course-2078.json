@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2078,
   "repository": "LearningOS/2026a-arceos-NoahIZ0",
-  "commit": "43d59afc9b365ef927b18e30c31e157d2a03b92a",
-  "score": 100,
+  "commit": "78b41ada638423560aaaba8b2fd31a029d4242c9",
+  "score": 300,
   "totalScore": 600,
   "exercises": [
     {
@@ -16,15 +16,15 @@
     {
       "name": "ramfs_rename",
       "max": 100,
-      "score": 0,
-      "status": "fail",
+      "score": 100,
+      "status": "pass",
       "exitCode": 0
     },
     {
       "name": "alt_alloc",
       "max": 100,
-      "score": 0,
-      "status": "fail",
+      "score": 100,
+      "status": "pass",
       "exitCode": 0
     },
     {
@@ -50,9 +50,9 @@
     }
   ],
   "student": "NoahIZ0",
-  "runId": "51409030049",
+  "runId": "51410034501",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
