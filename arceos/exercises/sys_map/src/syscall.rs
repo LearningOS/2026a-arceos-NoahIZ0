@@ -6,7 +6,9 @@ use axhal::trap::{register_trap_handler, SYSCALL};
 use axerrno::LinuxError;
 use axtask::current;
 use axtask::TaskExtRef;
+use axhal::mem::{MemoryAddr, VirtAddr, PAGE_SIZE_4K};
 use axhal::paging::MappingFlags;
+use memory_addr::VirtAddrRange;
 use arceos_posix_api as api;
 
 const SYS_IOCTL: usize = 29;
@@ -131,7 +133,6 @@ fn handle_syscall(tf: &TrapFrame, syscall_num: usize) -> isize {
     ret
 }
 
-#[allow(unused_variables)]
 fn sys_mmap(
     addr: *mut usize,
     length: usize,
@@ -140,7 +141,40 @@ fn sys_mmap(
     fd: i32,
     _offset: isize,
 ) -> isize {
-    unimplemented!("no sys_mmap!");
+    if length == 0 {
+        return -1;
+    }
+
+    let size = (length + PAGE_SIZE_4K - 1) & !(PAGE_SIZE_4K - 1);
+    let hint = if addr.is_null() {
+        VirtAddr::from_usize(0x1000_0000)
+    } else {
+        VirtAddr::from_usize(addr as usize).align_down_4k()
+    };
+
+    let mut buf = alloc::vec![0u8; length];
+    let read_len = api::sys_read(fd, buf.as_mut_ptr() as _, length);
+    if read_len < 0 {
+        return read_len as isize;
+    }
+
+    let current = current();
+    let aspace = current.task_ext().aspace.clone();
+    let mut uspace = aspace.lock();
+    let limit = VirtAddrRange::from_start_size(uspace.base(), uspace.size());
+    let Some(start) = uspace.find_free_area(hint, size, limit) else {
+        return -1;
+    };
+
+    let map_flags: MappingFlags = MmapProt::from_bits_truncate(prot).into();
+    if uspace.map_alloc(start, size, map_flags, true).is_err() {
+        return -1;
+    }
+    if uspace.write(start, &buf).is_err() {
+        return -1;
+    }
+    let _ = flags;
+    start.as_usize() as isize
 }
 
 fn sys_openat(dfd: c_int, fname: *const c_char, flags: c_int, mode: api::ctypes::mode_t) -> isize {
